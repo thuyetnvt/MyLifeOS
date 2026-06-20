@@ -1,0 +1,209 @@
+# MyLifeOS - AI Personal Dashboard Task Roadmap
+
+## Muc tieu project
+
+Xay dung mot web app ca nhan kieu "tro ly dieu hanh cuoc song" de vua dung hang ngay, vua lam portfolio/CV. App gom dashboard, todo/deadline, quan ly tien, habit tracker, AI notes, va profile ca nhan public.
+
+## Stack de xuat
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Supabase Auth, Database, Storage
+- OpenAI API
+- Recharts cho bieu do
+- Lucide React cho icon
+
+## Phase 1 - Setup project
+
+- [x] Tao thu muc project `MyLifeOS`
+- [x] Tao cau truc Next.js co ban
+- [x] Tao Tailwind config
+- [x] Tao layout dashboard ban dau
+- [x] Tao README cho project
+- [x] Tao file env mau
+- [ ] Chay `npm install`
+- [ ] Chay `npm run dev`
+- [ ] Push code len GitHub
+
+## Phase 2 - Giao dien chinh
+
+- [x] Tao sidebar navigation
+- [x] Tao dashboard overview
+- [x] Tao trang Tasks
+- [x] Tao trang Finance
+- [x] Tao trang Habits
+- [x] Tao trang Notes AI
+- [x] Tao trang Profile
+- [ ] Lam responsive mobile hoan chinh
+- [ ] Them dark mode
+- [ ] Them loading, empty, error states
+
+## Phase 3 - Auth nguoi dung
+
+- [ ] Tao Supabase project
+- [ ] Bat Supabase Auth
+- [ ] Tao trang login
+- [ ] Tao trang register
+- [ ] Tao nut logout
+- [ ] Chan route dashboard neu chua login
+- [ ] Luu user profile vao bang `profiles`
+
+## Phase 4 - Database Supabase
+
+- [x] Viet schema SQL mau
+- [ ] Tao bang `profiles`
+- [ ] Tao bang `tasks`
+- [ ] Tao bang `transactions`
+- [ ] Tao bang `budgets`
+- [ ] Tao bang `habits`
+- [ ] Tao bang `habit_logs`
+- [ ] Tao bang `notes`
+- [ ] Tao bang `documents`
+- [ ] Tao bang `projects`
+- [ ] Bat Row Level Security
+- [ ] Viet policy user chi xem/sua du lieu cua chinh ho
+
+## Phase 5 - Dashboard tong quan
+
+- [x] Hien thi daily brief mau
+- [x] Hien thi card task hom nay
+- [x] Hien thi card chi tieu thang
+- [x] Hien thi card habit streak
+- [x] Hien thi card AI notes
+- [ ] Ket noi du lieu that tu Supabase
+- [ ] Tao quick action them task, expense, habit, note
+- [ ] Tao AI Daily Brief bang OpenAI API
+
+## Phase 6 - Todo + Deadline thong minh
+
+- [ ] Tao form them task
+- [ ] Task co title, description, status, priority, deadline, category
+- [ ] Hien thi danh sach task tu database
+- [ ] Loc task: All, Today, Upcoming, Overdue, Completed
+- [ ] Sap xep theo deadline
+- [ ] Sap xep theo priority
+- [ ] Doi trang thai todo, doing, done
+- [ ] Sua task
+- [ ] Xoa task
+- [ ] Tinh priority score theo deadline va priority
+- [ ] Thong ke so task hoan thanh theo ngay
+
+## Phase 7 - Quan ly tien ca nhan
+
+- [ ] Tao form them giao dich
+- [ ] Giao dich co type, amount, category, note, date
+- [ ] Hien thi danh sach giao dich
+- [ ] Tinh tong thu thang nay
+- [ ] Tinh tong chi thang nay
+- [ ] Tinh so du
+- [ ] Tao category: Food, Transport, Study, Entertainment, Bills, Shopping, Other
+- [ ] Ve bieu do chi tieu theo category
+- [ ] Ve bieu do thu/chi theo thang
+- [ ] Tao budget theo category
+- [ ] Canh bao khi vuot budget
+
+## Phase 8 - Habit tracker
+
+- [ ] Tao form them habit
+- [ ] Habit co name, color, target_frequency
+- [ ] Hien thi danh sach habit
+- [ ] Check-in habit moi ngay
+- [ ] Bo check-in neu bam nham
+- [ ] Tinh streak lien tiep
+- [ ] Tinh completion rate theo tuan
+- [ ] Tao calendar heatmap
+- [ ] Hien thi habit tot nhat trong tuan
+- [ ] Hien thi habit bi bo nhieu nhat
+
+## Phase 9 - AI Notes
+
+- [ ] Tao form them note thu cong
+- [ ] Hien thi danh sach note
+- [ ] Tim kiem note
+- [ ] Gan tag cho note
+- [ ] Upload PDF len Supabase Storage
+- [ ] Extract text tu PDF
+- [ ] Gui text cho OpenAI de tom tat
+- [ ] Hien thi ban tom tat
+- [ ] Tao o hoi dap tai lieu
+- [ ] Luu lich su cau hoi/tra loi
+
+## Phase 10 - AI Assistant
+
+- [ ] Tao API route goi OpenAI
+- [ ] Tao chat box trong dashboard
+- [ ] Cho AI doc du lieu tasks, habits, finance, notes
+- [ ] AI goi y task nen lam hom nay
+- [ ] AI tom tat tinh hinh tai chinh
+- [ ] AI goi y cai thien habit
+- [ ] AI ho tro lap ke hoach hoc tap
+
+## Phase 11 - Trang Profile / Portfolio
+
+- [ ] Tao form chinh sua profile
+- [ ] User nhap full name, headline, bio, avatar, skills, social links
+- [ ] Tao section projects
+- [ ] Them project: title, description, tech stack, github url, demo url, image
+- [ ] Tao timeline ky nang
+- [ ] Tao blog/post co ban
+- [ ] Tao public profile route `/u/[username]`
+- [ ] Cho bat/tat public project
+- [ ] Lam giao dien profile dep de khoe CV
+
+## Phase 12 - Analytics
+
+- [ ] Thong ke task hoan thanh theo ngay
+- [ ] Thong ke productivity theo tuan
+- [ ] Thong ke chi tieu theo thang
+- [ ] Thong ke habit streak
+- [ ] Tao Life Score
+- [ ] Hien thi bieu do tong quan
+- [ ] Tao bao cao tuan
+- [ ] Tao bao cao thang
+
+## Phase 13 - Polish UI
+
+- [ ] Them toast notification
+- [ ] Them confirm dialog khi xoa
+- [ ] Kiem tra responsive mobile
+- [ ] Lam animation nhe
+- [ ] Toi uu spacing
+- [ ] Toi uu typography
+- [ ] Toi uu accessibility
+
+## Phase 14 - Deploy
+
+- [ ] Deploy len Vercel
+- [ ] Ket noi bien moi truong
+- [ ] Kiem tra Supabase production
+- [ ] Test login/register
+- [ ] Test CRUD task
+- [ ] Test CRUD finance
+- [ ] Test habit tracker
+- [ ] Test AI features
+- [ ] Test public profile link
+
+## Phase 15 - README/CV
+
+- [x] Viet README project ban dau
+- [ ] Them screenshot
+- [ ] Them demo link
+- [ ] Viet mo ta feature
+- [ ] Viet tech stack
+- [ ] Viet database schema
+- [ ] Viet cach chay local
+- [ ] Viet future improvements
+
+## Thu tu lam khuyen nghi
+
+1. Chay project len truoc.
+2. Lam auth.
+3. Ket noi Supabase database.
+4. Lam CRUD Tasks.
+5. Lam CRUD Finance.
+6. Lam CRUD Habits.
+7. Lam dashboard doc du lieu that.
+8. Them AI Daily Brief.
+9. Them AI Notes/PDF.
+10. Lam public portfolio profile.
