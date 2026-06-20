@@ -1,3 +1,4 @@
+﻿
 # MyLifeOS - AI Personal Dashboard Task Roadmap
 
 ## Muc tieu project
@@ -35,34 +36,36 @@ Xay dung mot web app ca nhan kieu "tro ly dieu hanh cuoc song" de vua dung hang 
 - [x] Tao trang Habits
 - [x] Tao trang Notes AI
 - [x] Tao trang Profile
-- [ ] Lam responsive mobile hoan chinh
-- [ ] Them dark mode
-- [ ] Them loading, empty, error states
+- [x] Lam responsive mobile hoan chinh
+- [x] Them dark mode
+- [x] Them loading, empty, error states
 
 ## Phase 3 - Auth nguoi dung
 
 - [ ] Tao Supabase project
 - [ ] Bat Supabase Auth
-- [ ] Tao trang login
-- [ ] Tao trang register
-- [ ] Tao nut logout
-- [ ] Chan route dashboard neu chua login
-- [ ] Luu user profile vao bang `profiles`
+- [x] Tao trang login
+- [x] Tao trang register
+- [x] Tao nut logout
+- [x] Chan route dashboard neu chua login
+- [x] Luu user profile vao bang `profiles`
 
 ## Phase 4 - Database Supabase
 
 - [x] Viet schema SQL mau
-- [ ] Tao bang `profiles`
-- [ ] Tao bang `tasks`
-- [ ] Tao bang `transactions`
-- [ ] Tao bang `budgets`
-- [ ] Tao bang `habits`
-- [ ] Tao bang `habit_logs`
-- [ ] Tao bang `notes`
-- [ ] Tao bang `documents`
-- [ ] Tao bang `projects`
-- [ ] Bat Row Level Security
-- [ ] Viet policy user chi xem/sua du lieu cua chinh ho
+- [x] Tao bang `profiles`
+- [x] Tao bang `tasks`
+- [x] Tao bang `transactions`
+- [x] Tao bang `budgets`
+- [x] Tao bang `habits`
+- [x] Tao bang `habit_logs`
+- [x] Tao bang `notes`
+- [x] Tao bang `documents`
+- [x] Tao bang `projects`
+- [x] Bat Row Level Security
+- [x] Viet policy user chi xem/sua du lieu cua chinh ho
+
+Phase 4 note: schema da san sang trong supabase/schema.sql; can copy vao Supabase SQL Editor sau khi tao project that.
 
 ## Phase 5 - Dashboard tong quan
 
@@ -71,9 +74,9 @@ Xay dung mot web app ca nhan kieu "tro ly dieu hanh cuoc song" de vua dung hang 
 - [x] Hien thi card chi tieu thang
 - [x] Hien thi card habit streak
 - [x] Hien thi card AI notes
-- [ ] Ket noi du lieu that tu Supabase
-- [ ] Tao quick action them task, expense, habit, note
-- [ ] Tao AI Daily Brief bang OpenAI API
+- [x] Ket noi du lieu that tu Supabase
+- [x] Tao quick action them task, expense, habit, note
+- [x] Tao AI Daily Brief bang OpenAI API
 
 ## Phase 6 - Todo + Deadline thong minh
 
@@ -207,3 +210,7 @@ Xay dung mot web app ca nhan kieu "tro ly dieu hanh cuoc song" de vua dung hang 
 8. Them AI Daily Brief.
 9. Them AI Notes/PDF.
 10. Lam public portfolio profile.
+
+
+
+

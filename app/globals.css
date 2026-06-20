@@ -1,18 +1,53 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --color-ink: 18 20 23;
+  --color-muted: 107 114 128;
+  --color-panel: 255 255 255;
+  --color-canvas: 245 247 250;
+  --color-line: 229 231 235;
+  --shadow-soft: 18 20 23;
+  color-scheme: light;
+}
+
+.dark {
+  --color-ink: 244 247 251;
+  --color-muted: 151 161 176;
+  --color-panel: 23 27 34;
+  --color-canvas: 12 15 20;
+  --color-line: 48 56 68;
+  --shadow-soft: 0 0 0;
+  color-scheme: dark;
+}
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: rgb(var(--color-canvas));
+}
+
 body {
   margin: 0;
-  background: #f5f7fa;
-  color: #121417;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: rgb(var(--color-canvas));
+  color: rgb(var(--color-ink));
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }

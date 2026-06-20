@@ -1,15 +1,16 @@
-import { Plus, TrendingDown, TrendingUp } from "lucide-react";
+﻿import { Plus, TrendingDown, TrendingUp } from "lucide-react";
+import { EmptyState } from "@/components/status-state";
 import { spendingCategories } from "@/lib/data";
 
 export default function FinancePage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-6 lg:px-8">
-      <header className="mb-6 flex items-center justify-between">
+    <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-5 sm:py-6 lg:px-8">
+      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold text-ink">Finance</h1>
+          <h1 className="text-2xl font-semibold text-ink sm:text-3xl">Finance</h1>
           <p className="mt-2 text-sm text-muted">Track income, spending, budget pressure, and monthly health.</p>
         </div>
-        <button className="inline-flex h-10 items-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-white"><Plus className="h-4 w-4" /> Add transaction</button>
+        <button className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 sm:w-auto text-sm font-semibold text-panel"><Plus className="h-4 w-4" /> Add transaction</button>
       </header>
       <section className="grid gap-4 md:grid-cols-3">
         <div className="rounded-lg border border-line bg-panel p-5 shadow-soft"><TrendingUp className="mb-4 h-5 w-5 text-mint" /><p className="text-sm text-muted">Income</p><p className="mt-1 text-2xl font-semibold text-ink">8.5M VND</p></div>
@@ -27,6 +28,10 @@ export default function FinancePage() {
           ))}
         </div>
       </section>
+      <div className="mt-6">
+        <EmptyState title="No recent transactions" message="Once Supabase is connected, new income and expense entries will show here with filters and budget alerts." />
+      </div>
     </div>
   );
 }
+
