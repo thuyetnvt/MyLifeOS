@@ -1,4 +1,4 @@
-import { Activity, BadgeDollarSign, BrainCircuit, CalendarCheck, CheckCircle2, Clock3, Dumbbell, FileText, Flame, GraduationCap, PiggyBank, Rocket, WalletCards } from "lucide-react";
+﻿import { Activity, BadgeDollarSign, BarChart3, BrainCircuit, CalendarCheck, CheckCircle2, Clock3, Dumbbell, FileText, Flame, GraduationCap, MessageSquare, PiggyBank, Rocket, WalletCards } from "lucide-react";
 
 export const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: Activity },
@@ -6,6 +6,8 @@ export const navItems = [
   { href: "/finance", label: "Finance", icon: WalletCards },
   { href: "/habits", label: "Habits", icon: Flame },
   { href: "/notes", label: "AI Notes", icon: BrainCircuit },
+  { href: "/assistant", label: "Assistant", icon: MessageSquare },
+  { href: "/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/profile", label: "Profile", icon: Rocket }
 ];
 

@@ -12,6 +12,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -24,11 +25,14 @@ export default function RegisterPage() {
 
     setLoading(true);
     setMessage("");
+    setSuccess(false);
 
+    const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/dashboard` : undefined;
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
+        emailRedirectTo: redirectTo,
         data: {
           full_name: fullName
         }
@@ -41,19 +45,36 @@ export default function RegisterPage() {
       return;
     }
 
-    if (data.user) {
+    if (!data.user) {
+      setLoading(false);
+      setMessage("Supabase did not return a user. Check your Auth settings and try again.");
+      return;
+    }
+
+    if (data.session) {
       const slugBase = email.split("@")[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "user";
-      await supabase.from("profiles").upsert({
+      const { error: profileError } = await supabase.from("profiles").upsert({
         id: data.user.id,
         full_name: fullName,
         headline: "MyLifeOS user",
         public_slug: `${slugBase}-${data.user.id.slice(0, 8)}`
       });
+
+      if (profileError) {
+        setLoading(false);
+        setMessage(`Account created, but profile setup failed: ${profileError.message}. Did you run supabase/schema.sql?`);
+        return;
+      }
+
+      setLoading(false);
+      router.replace("/dashboard");
+      router.refresh();
+      return;
     }
 
     setLoading(false);
-    router.replace("/dashboard");
-    router.refresh();
+    setSuccess(true);
+    setMessage("Account created. Check your email to confirm your account, then login.");
   }
 
   return (
@@ -75,6 +96,15 @@ export default function RegisterPage() {
           </div>
         ) : null}
 
+        {success ? (
+          <div className="mb-5 rounded-md border border-mint/40 bg-mint/10 p-4 text-sm leading-6 text-ink">
+            {message}
+            <Link href="/login" className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-panel">
+              Go to login
+            </Link>
+          </div>
+        ) : null}
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
             <span className="text-sm font-medium text-ink">Full name</span>
@@ -88,7 +118,7 @@ export default function RegisterPage() {
             <span className="text-sm font-medium text-ink">Password</span>
             <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required minLength={6} className="mt-2 h-11 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand" />
           </label>
-          {message ? <p className="rounded-md bg-canvas p-3 text-sm text-coral">{message}</p> : null}
+          {message && !success ? <p className="rounded-md bg-canvas p-3 text-sm text-coral">{message}</p> : null}
           <button disabled={loading || !isSupabaseConfigured} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-panel disabled:cursor-not-allowed disabled:opacity-60">
             <UserPlus className="h-4 w-4" />
             {loading ? "Creating account" : "Register"}

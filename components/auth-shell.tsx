@@ -17,7 +17,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const isPublicRoute = useMemo(() => publicRoutes.has(pathname), [pathname]);
+  const isPublicRoute = useMemo(() => publicRoutes.has(pathname) || pathname.startsWith("/u/"), [pathname]);
 
   useEffect(() => {
     if (isPublicRoute || !isSupabaseConfigured || !supabase) {
@@ -114,3 +114,4 @@ export function LogoutButton() {
     </button>
   );
 }
+

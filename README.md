@@ -1,16 +1,19 @@
 # MyLifeOS
 
-MyLifeOS is an AI-powered personal dashboard for tasks, deadlines, finance, habits, notes, documents, and portfolio/profile presentation.
+MyLifeOS is an AI-powered personal dashboard for tasks, finance, habits, notes, documents, analytics, and public portfolio presentation.
 
 ## Features
 
-- Personal command dashboard
-- Smart todo and deadline overview
-- Personal finance summary
-- Habit tracker with streaks
-- AI notes and document assistant concept
-- Public profile/portfolio page
-- Supabase-ready database schema
+- Supabase Auth login/register/logout
+- Smart dashboard with Supabase-backed stats
+- Quick add for tasks, expenses, habits, and notes
+- Finance tracker with transactions, budgets, category usage, and warnings
+- Habit tracker with check-ins, streaks, weekly completion, and heatmap
+- AI Notes MVP with notes, pasted document text, summarization, and Q&A
+- AI Assistant endpoint and chat page with OpenAI/local fallback
+- Analytics page with productivity, finance health, habit consistency, and Life Score
+- Editable profile/projects and public route `/u/[username]`
+- Supabase schema, RLS policies, and typed database client
 
 ## Tech Stack
 
@@ -19,7 +22,6 @@ MyLifeOS is an AI-powered personal dashboard for tasks, deadlines, finance, habi
 - Tailwind CSS
 - Supabase
 - OpenAI API
-- Recharts
 - Lucide React
 
 ## Getting Started
@@ -29,23 +31,32 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:3000`.
+Open `http://localhost:3000`.
 
 ## Environment Variables
 
 Copy `.env.example` to `.env.local` and fill in your keys.
 
-```bash
+```env
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 OPENAI_API_KEY=
 ```
 
+`OPENAI_API_KEY` is optional for local development. AI routes fall back to local summaries when it is missing.
+
 ## Database
 
-The initial Supabase schema is in `supabase/schema.sql`.
+Run `supabase/schema.sql` in the Supabase SQL Editor after creating your Supabase project and enabling Auth.
+
+## Deploy
+
+1. Push this repo to GitHub.
+2. Import the repo in Vercel.
+3. Add the environment variables above in Vercel Project Settings.
+4. Run `supabase/schema.sql` in Supabase.
+5. Deploy.
 
 ## Roadmap
 
 The main task checklist is in `MYLIFEOS_TASKS.md`.
-
