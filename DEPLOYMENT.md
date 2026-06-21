@@ -37,3 +37,6 @@ Restart the dev server after editing env vars.
 - Ask the assistant a question.
 - Save profile and project.
 - Open `/u/<public_slug>`.
+## Supabase Auth note
+
+If login shows Email not confirmed, open Supabase Dashboard -> Authentication -> Providers -> Email and either confirm the user from Authentication -> Users or turn off Confirm email for local/demo use. In production, keep email confirmation enabled.

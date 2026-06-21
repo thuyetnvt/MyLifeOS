@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -74,7 +74,7 @@ export default function RegisterPage() {
 
     setLoading(false);
     setSuccess(true);
-    setMessage("Account created. Check your email to confirm your account, then login.");
+    setMessage("Account created. Check your email to confirm your account, then login. For local demo, you can disable Confirm email in Supabase Auth settings.");
   }
 
   return (
