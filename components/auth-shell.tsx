@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -60,21 +60,22 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   if (!isSupabaseConfigured) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <div className="rounded-lg border border-line bg-panel p-6 shadow-soft sm:p-8">
-          <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg bg-canvas text-brand">
+        <div className="relative overflow-hidden rounded-lg border border-line/80 bg-panel p-6 shadow-soft sm:p-8">
+          <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-brand/10 blur-3xl" />
+          <div className="relative mb-5 grid h-14 w-14 place-items-center rounded-lg border border-line bg-canvas text-brand shadow-sm">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-semibold text-ink">Supabase is not configured</h1>
-          <p className="mt-3 text-sm leading-6 text-muted">
+          <h1 className="relative text-2xl font-semibold text-ink">Supabase is not configured</h1>
+          <p className="relative mt-3 text-sm leading-6 text-muted">
             Add your Supabase project URL and anon key to `.env.local`, then restart the dev server. Auth routes are ready, but the app cannot check sessions until those keys exist.
           </p>
-          <pre className="mt-5 overflow-x-auto rounded-md bg-canvas p-4 text-xs text-ink">NEXT_PUBLIC_SUPABASE_URL=...
+          <pre className="relative mt-5 overflow-x-auto rounded-md border border-line bg-canvas p-4 text-xs text-ink shadow-sm">NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...</pre>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-panel">
+          <div className="relative mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-panel shadow-soft hover:-translate-y-0.5">
               Open login
             </Link>
-            <Link href="/register" className="inline-flex h-10 items-center justify-center rounded-md border border-line px-4 text-sm font-semibold text-ink">
+            <Link href="/register" className="inline-flex h-10 items-center justify-center rounded-md border border-line bg-panel px-4 text-sm font-semibold text-ink shadow-sm hover:border-brand/30 hover:bg-canvas">
               Create account
             </Link>
           </div>
@@ -108,10 +109,11 @@ export function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout} disabled={isSigningOut || !supabase} className="flex h-10 w-full items-center justify-between rounded-md border border-line px-3 text-sm font-semibold text-ink transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60">
+    <button onClick={handleLogout} disabled={isSigningOut || !supabase} className="group flex h-10 w-full items-center justify-between rounded-md border border-line bg-panel px-3 text-sm font-semibold text-ink shadow-sm hover:border-coral/30 hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60">
       <span>{isSigningOut ? "Signing out" : "Logout"}</span>
-      <LogOut className="h-4 w-4" />
+      <span className="grid h-7 w-7 place-items-center rounded-md bg-canvas text-muted transition group-hover:bg-panel group-hover:text-coral">
+        <LogOut className="h-4 w-4" />
+      </span>
     </button>
   );
 }
-

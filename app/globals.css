@@ -4,20 +4,20 @@
 
 :root {
   --color-ink: 18 20 23;
-  --color-muted: 107 114 128;
+  --color-muted: 91 101 118;
   --color-panel: 255 255 255;
-  --color-canvas: 245 247 250;
-  --color-line: 229 231 235;
+  --color-canvas: 246 248 252;
+  --color-line: 224 229 237;
   --shadow-soft: 18 20 23;
   color-scheme: light;
 }
 
 .dark {
   --color-ink: 244 247 251;
-  --color-muted: 151 161 176;
-  --color-panel: 23 27 34;
-  --color-canvas: 12 15 20;
-  --color-line: 48 56 68;
+  --color-muted: 156 166 182;
+  --color-panel: 20 24 31;
+  --color-canvas: 10 13 18;
+  --color-line: 47 56 69;
   --shadow-soft: 0 0 0;
   color-scheme: dark;
 }
@@ -31,6 +31,7 @@ html {
   max-width: 100vw;
   overflow-x: hidden;
   background: rgb(var(--color-canvas));
+  scroll-behavior: smooth;
 }
 
 body {
@@ -38,8 +39,18 @@ body {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
-  background: rgb(var(--color-canvas));
+  background:
+    linear-gradient(rgba(var(--color-line) / 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--color-line) / 0.26) 1px, transparent 1px),
+    rgb(var(--color-canvas));
+  background-size: 42px 42px, 42px 42px, auto;
   color: rgb(var(--color-ink));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
 }
 
 a {
@@ -48,6 +59,80 @@ a {
 }
 
 button,
-a {
+a,
+input,
+select,
+textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:active,
+a:active {
+  transform: translateY(1px);
+}
+
+input,
+select,
+textarea {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+main > div {
+  animation: page-in 360ms ease both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

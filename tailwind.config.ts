@@ -1,4 +1,4 @@
-﻿import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss";
 
 const withOpacity = (variableName: string) => `rgb(var(${variableName}) / <alpha-value>)`;
 
@@ -18,7 +18,14 @@ const config: Config = {
         coral: "#F97316"
       },
       boxShadow: {
-        soft: "0 16px 45px rgb(var(--shadow-soft) / 0.08)"
+        soft: "0 18px 55px rgb(var(--shadow-soft) / 0.09)",
+        lift: "0 22px 70px rgb(var(--shadow-soft) / 0.14)"
+      },
+      transitionTimingFunction: {
+        smooth: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      },
+      animation: {
+        shimmer: "shimmer 1.8s ease-in-out infinite"
       }
     }
   },
