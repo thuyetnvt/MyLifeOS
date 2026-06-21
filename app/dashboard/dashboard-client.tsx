@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowRight, BadgeDollarSign, BrainCircuit, CalendarCheck, CheckCircle2, Clock3, FileText, Flame, Plus, WalletCards } from "lucide-react";
@@ -37,6 +37,13 @@ const currencyFormatter = new Intl.NumberFormat("vi-VN", {
   maximumFractionDigits: 0
 });
 
+const quickAddLabels: Record<QuickAddType, string> = {
+  task: "Việc",
+  expense: "Chi tiêu",
+  habit: "Thói quen",
+  note: "Ghi chú"
+};
+
 function isToday(value: string | null) {
   if (!value) return false;
   const date = new Date(value);
@@ -60,6 +67,17 @@ function priorityRank(priority: Task["priority"]) {
   if (priority === "high") return 3;
   if (priority === "medium") return 2;
   return 1;
+}
+
+function priorityLabel(priority: Task["priority"]) {
+  if (priority === "high") return "Cao";
+  if (priority === "medium") return "Vừa";
+  return "Thấp";
+}
+
+function frequencyLabel(value: Habit["target_frequency"]) {
+  if (value === "weekly") return "Hằng tuần";
+  return "Hằng ngày";
 }
 
 function sortTasks(tasks: Task[]) {
@@ -115,7 +133,7 @@ export function DashboardClient() {
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickAddType, setQuickAddType] = useState<QuickAddType>("task");
   const [quickAddMessage, setQuickAddMessage] = useState("");
-  const [brief, setBrief] = useState("Generate a brief after your first sync.");
+  const [brief, setBrief] = useState("Tạo bản tóm tắt sau lần đồng bộ đầu tiên.");
   const [briefLoading, setBriefLoading] = useState(false);
 
   async function loadDashboardData() {
@@ -176,10 +194,10 @@ export function DashboardClient() {
   }, [data]);
 
   const stats = [
-    { label: "Today's focus", value: `${summary.todayTasks.length} tasks`, detail: `${summary.activeTasks.length} active tasks total`, icon: Clock3, color: "text-brand" },
-    { label: "Monthly spend", value: formatVnd(summary.monthlyExpenses), detail: "Tracked expenses this month", icon: BadgeDollarSign, color: "text-coral" },
-    { label: "Habit streak", value: `${summary.bestHabit?.streak ?? 0} days`, detail: summary.bestHabit?.habit.name ?? "No habits yet", icon: Flame, color: "text-amber" },
-    { label: "Notes processed", value: `${summary.processedDocs} items`, detail: `${data.notes.length} notes, ${data.documents.length} documents`, icon: FileText, color: "text-mint" }
+    { label: "Việc hôm nay", value: `${summary.todayTasks.length} việc`, detail: `${summary.activeTasks.length} việc đang mở`, icon: Clock3, color: "text-brand" },
+    { label: "Chi tiêu tháng", value: formatVnd(summary.monthlyExpenses), detail: "Khoản chi đã ghi trong tháng", icon: BadgeDollarSign, color: "text-coral" },
+    { label: "Chuỗi thói quen", value: `${summary.bestHabit?.streak ?? 0} ngày`, detail: summary.bestHabit?.habit.name ?? "Chưa có thói quen", icon: Flame, color: "text-amber" },
+    { label: "Ghi chú đã xử lý", value: `${summary.processedDocs} mục`, detail: `${data.notes.length} ghi chú, ${data.documents.length} tài liệu`, icon: FileText, color: "text-mint" }
   ];
 
   async function handleQuickAdd(event: FormEvent<HTMLFormElement>) {
@@ -198,7 +216,7 @@ export function DashboardClient() {
         title,
         priority: String(form.get("priority") ?? "medium") as Task["priority"],
         deadline: deadline ? new Date(deadline).toISOString() : null,
-        category: String(form.get("category") ?? "General")
+        category: String(form.get("category") ?? "Chung")
       });
     }
 
@@ -209,7 +227,7 @@ export function DashboardClient() {
         user_id: userId,
         type: "expense",
         amount,
-        category: String(form.get("category") ?? "Other"),
+        category: String(form.get("category") ?? "Khác"),
         note: String(form.get("note") ?? ""),
         transaction_date: String(form.get("date") ?? new Date().toISOString().slice(0, 10))
       });
@@ -237,7 +255,7 @@ export function DashboardClient() {
       });
     }
 
-    setQuickAddMessage("Added. Dashboard refreshed.");
+    setQuickAddMessage("Đã thêm. Dashboard đã làm mới.");
     event.currentTarget.reset();
     await loadDashboardData();
   }
@@ -256,14 +274,14 @@ export function DashboardClient() {
       })
     });
     const result = (await response.json()) as { brief?: string };
-    setBrief(result.brief ?? "No brief generated yet.");
+    setBrief(result.brief ?? "Chưa tạo bản tóm tắt.");
     setBriefLoading(false);
   }
 
   if (loading) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-5 sm:py-6 lg:px-8">
-        <LoadingState title="Loading dashboard" message="Reading your tasks, finance, habits, and notes from Supabase." />
+        <LoadingState title="Đang tải tổng quan" message="Đang đọc công việc, tài chính, thói quen và ghi chú từ Supabase." />
       </div>
     );
   }
@@ -275,13 +293,13 @@ export function DashboardClient() {
     <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-5 sm:py-6 lg:px-8">
       <header className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-brand">AI Personal Dashboard</p>
-          <h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">Good evening</h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted">Your dashboard is connected to Supabase and ready for daily tracking.</p>
+          <p className="text-sm font-medium text-brand">Dashboard cá nhân AI</p>
+          <h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">Chào buổi tối</h1>
+          <p className="mt-2 max-w-2xl text-sm text-muted">Dashboard đã kết nối Supabase và sẵn sàng theo dõi hằng ngày.</p>
         </div>
         <button onClick={() => setQuickAddOpen(true)} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-panel sm:w-auto">
           <Plus className="h-4 w-4" />
-          Quick add
+          Thêm nhanh
         </button>
       </header>
 
@@ -295,8 +313,8 @@ export function DashboardClient() {
         <div className="rounded-lg border border-line bg-panel p-5 shadow-soft sm:p-6">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-ink">Today&apos;s Focus</h2>
-              <p className="text-sm text-muted">Sorted by urgency and priority.</p>
+              <h2 className="text-lg font-semibold text-ink">Việc cần tập trung hôm nay</h2>
+              <p className="text-sm text-muted">Sắp xếp theo độ gấp và ưu tiên.</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-muted" />
           </div>
@@ -306,32 +324,32 @@ export function DashboardClient() {
                 <div key={task.id} className="flex flex-col gap-3 rounded-md border border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-medium text-ink">{task.title}</p>
-                    <p className="mt-1 text-sm text-muted">{task.deadline ? new Date(task.deadline).toLocaleString() : "No deadline"}</p>
+                    <p className="mt-1 text-sm text-muted">{task.deadline ? new Date(task.deadline).toLocaleString("vi-VN") : "Không có deadline"}</p>
                   </div>
-                  <span className="w-fit rounded-md bg-canvas px-3 py-1 text-xs font-semibold text-ink">{task.priority}</span>
+                  <span className="w-fit rounded-md bg-canvas px-3 py-1 text-xs font-semibold text-ink">{priorityLabel(task.priority)}</span>
                 </div>
               ))}
             </div>
           ) : (
-            <EmptyState title="No active tasks" message="Use Quick add to create your first focus task." icon={CheckCircle2} />
+            <EmptyState title="Chưa có việc đang mở" message="Dùng Thêm nhanh để tạo việc đầu tiên." icon={CheckCircle2} />
           )}
         </div>
 
         <div className="rounded-lg border border-line bg-ink p-5 text-panel shadow-soft sm:p-6">
           <div className="mb-4 flex items-center gap-3">
             <BrainCircuit className="h-5 w-5 text-mint" />
-            <h2 className="text-lg font-semibold">AI Daily Brief</h2>
+            <h2 className="text-lg font-semibold">Tóm tắt ngày bằng AI</h2>
           </div>
           <p className="text-sm leading-6 text-panel/80">{brief}</p>
           <button onClick={generateBrief} disabled={briefLoading} className="mt-5 h-10 rounded-md bg-panel px-4 text-sm font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-70">
-            {briefLoading ? "Generating" : "Generate new brief"}
+            {briefLoading ? "Đang tạo" : "Tạo tóm tắt mới"}
           </button>
         </div>
       </section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="rounded-lg border border-line bg-panel p-5 shadow-soft sm:p-6">
-          <h2 className="text-lg font-semibold text-ink">Spending by Category</h2>
+          <h2 className="text-lg font-semibold text-ink">Chi tiêu theo danh mục</h2>
           {summary.spendingCategories.length ? (
             <div className="mt-5 space-y-4">
               {summary.spendingCategories.map((category) => (
@@ -347,27 +365,27 @@ export function DashboardClient() {
               ))}
             </div>
           ) : (
-            <EmptyState title="No expenses this month" message="Add an expense to start seeing category analytics." icon={WalletCards} />
+            <EmptyState title="Tháng này chưa có khoản chi" message="Thêm một khoản chi để xem thống kê theo danh mục." icon={WalletCards} />
           )}
         </div>
 
         <div className="rounded-lg border border-line bg-panel p-5 shadow-soft sm:p-6">
-          <h2 className="text-lg font-semibold text-ink">Habit Check-in</h2>
+          <h2 className="text-lg font-semibold text-ink">Check-in thói quen</h2>
           {habitCards.length ? (
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {habitCards.map(({ habit, streak }) => (
                 <div key={habit.id} className="rounded-md border border-line p-4">
                   <div className="flex items-center justify-between">
                     <CalendarCheck className="h-5 w-5 text-brand" />
-                    <span className="text-xs font-semibold text-mint">{habit.target_frequency}</span>
+                    <span className="text-xs font-semibold text-mint">{frequencyLabel(habit.target_frequency)}</span>
                   </div>
                   <p className="mt-4 font-semibold text-ink">{habit.name}</p>
-                  <p className="mt-1 text-sm text-muted">{streak} day streak</p>
+                  <p className="mt-1 text-sm text-muted">{streak} ngày liên tiếp</p>
                 </div>
               ))}
             </div>
           ) : (
-            <EmptyState title="No habits yet" message="Create a habit with Quick add to start tracking streaks." icon={Flame} />
+            <EmptyState title="Chưa có thói quen" message="Tạo thói quen bằng Thêm nhanh để bắt đầu theo dõi chuỗi ngày." icon={Flame} />
           )}
         </div>
       </section>
@@ -377,16 +395,16 @@ export function DashboardClient() {
           <div className="w-full max-w-xl rounded-lg border border-line bg-panel p-5 shadow-soft">
             <div className="mb-4 flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-semibold text-ink">Quick add</h2>
-                <p className="text-sm text-muted">Create dashboard data without leaving this page.</p>
+                <h2 className="text-lg font-semibold text-ink">Thêm nhanh</h2>
+                <p className="text-sm text-muted">Tạo dữ liệu nhanh mà không cần rời trang này.</p>
               </div>
-              <button onClick={() => setQuickAddOpen(false)} className="h-9 rounded-md border border-line px-3 text-sm font-semibold text-ink">Close</button>
+              <button onClick={() => setQuickAddOpen(false)} className="h-9 rounded-md border border-line px-3 text-sm font-semibold text-ink">Đóng</button>
             </div>
 
             <div className="mb-4 grid grid-cols-4 gap-2">
               {(["task", "expense", "habit", "note"] as QuickAddType[]).map((type) => (
                 <button key={type} onClick={() => setQuickAddType(type)} className={quickAddType === type ? "rounded-md bg-ink px-3 py-2 text-sm font-semibold text-panel" : "rounded-md border border-line px-3 py-2 text-sm font-semibold text-ink"}>
-                  {type}
+                  {quickAddLabels[type]}
                 </button>
               ))}
             </div>
@@ -397,7 +415,7 @@ export function DashboardClient() {
               {quickAddType === "habit" ? <HabitFields /> : null}
               {quickAddType === "note" ? <NoteFields /> : null}
               {quickAddMessage ? <p className="rounded-md bg-canvas p-3 text-sm text-mint">{quickAddMessage}</p> : null}
-              <button className="h-10 w-full rounded-md bg-ink px-4 text-sm font-semibold text-panel">Add {quickAddType}</button>
+              <button className="h-10 w-full rounded-md bg-ink px-4 text-sm font-semibold text-panel">Thêm {quickAddLabels[quickAddType].toLowerCase()}</button>
             </form>
           </div>
         </div>
@@ -418,15 +436,15 @@ function Field({ label, name, type = "text", required = false }: { label: string
 function TaskFields() {
   return (
     <>
-      <Field label="Title" name="title" required />
+      <Field label="Tiêu đề" name="title" required />
       <Field label="Deadline" name="deadline" type="datetime-local" />
-      <Field label="Category" name="category" />
+      <Field label="Danh mục" name="category" />
       <label className="block">
-        <span className="text-sm font-medium text-ink">Priority</span>
+        <span className="text-sm font-medium text-ink">Ưu tiên</span>
         <select name="priority" defaultValue="medium" className="mt-2 h-10 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand">
-          <option value="low">Low</option>
-          <option value="medium">Medium</option>
-          <option value="high">High</option>
+          <option value="low">Thấp</option>
+          <option value="medium">Vừa</option>
+          <option value="high">Cao</option>
         </select>
       </label>
     </>
@@ -436,10 +454,10 @@ function TaskFields() {
 function ExpenseFields() {
   return (
     <>
-      <Field label="Amount" name="amount" type="number" required />
-      <Field label="Category" name="category" required />
-      <Field label="Date" name="date" type="date" />
-      <Field label="Note" name="note" />
+      <Field label="Số tiền" name="amount" type="number" required />
+      <Field label="Danh mục" name="category" required />
+      <Field label="Ngày" name="date" type="date" />
+      <Field label="Ghi chú" name="note" />
     </>
   );
 }
@@ -447,13 +465,13 @@ function ExpenseFields() {
 function HabitFields() {
   return (
     <>
-      <Field label="Name" name="name" required />
-      <Field label="Color" name="color" type="color" />
+      <Field label="Tên" name="name" required />
+      <Field label="Màu" name="color" type="color" />
       <label className="block">
-        <span className="text-sm font-medium text-ink">Frequency</span>
+        <span className="text-sm font-medium text-ink">Tần suất</span>
         <select name="target_frequency" defaultValue="daily" className="mt-2 h-10 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand">
-          <option value="daily">Daily</option>
-          <option value="weekly">Weekly</option>
+          <option value="daily">Hằng ngày</option>
+          <option value="weekly">Hằng tuần</option>
         </select>
       </label>
     </>
@@ -463,12 +481,12 @@ function HabitFields() {
 function NoteFields() {
   return (
     <>
-      <Field label="Title" name="title" required />
+      <Field label="Tiêu đề" name="title" required />
       <label className="block">
-        <span className="text-sm font-medium text-ink">Content</span>
+        <span className="text-sm font-medium text-ink">Nội dung</span>
         <textarea name="content" className="mt-2 min-h-28 w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none focus:border-brand" />
       </label>
-      <Field label="Tags, comma separated" name="tags" />
+      <Field label="Tag, cách nhau bằng dấu phẩy" name="tags" />
     </>
   );
 }

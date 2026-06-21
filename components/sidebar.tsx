@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,7 +15,7 @@ export function Sidebar() {
         <div className="grid h-10 w-10 place-items-center rounded-lg bg-ink text-sm font-bold text-panel shadow-soft">ML</div>
         <div>
           <p className="text-base font-semibold text-ink">MyLifeOS</p>
-          <p className="text-xs text-muted">Personal command center</p>
+          <p className="text-xs text-muted">Trung tâm điều hành cá nhân</p>
         </div>
       </Link>
 
@@ -44,8 +44,8 @@ export function Sidebar() {
 
       <div className="mt-auto space-y-3 pt-6">
         <div className="rounded-lg border border-line bg-canvas/50 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Focus mode</p>
-          <p className="mt-1 text-sm font-medium text-ink">Keep today tight.</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Chế độ tập trung</p>
+          <p className="mt-1 text-sm font-medium text-ink">Giữ hôm nay thật gọn.</p>
         </div>
         <LogoutButton />
         <ThemeToggle />

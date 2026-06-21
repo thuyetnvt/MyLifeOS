@@ -65,18 +65,18 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <div className="relative mb-5 grid h-14 w-14 place-items-center rounded-lg border border-line bg-canvas text-brand shadow-sm">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="relative text-2xl font-semibold text-ink">Supabase is not configured</h1>
+          <h1 className="relative text-2xl font-semibold text-ink">Chưa cấu hình Supabase</h1>
           <p className="relative mt-3 text-sm leading-6 text-muted">
-            Add your Supabase project URL and anon key to `.env.local`, then restart the dev server. Auth routes are ready, but the app cannot check sessions until those keys exist.
+            Thêm Supabase project URL và anon key vào `.env.local`, sau đó khởi động lại dev server. Các route đăng nhập đã sẵn sàng, nhưng app chưa thể kiểm tra phiên đăng nhập nếu thiếu key.
           </p>
           <pre className="relative mt-5 overflow-x-auto rounded-md border border-line bg-canvas p-4 text-xs text-ink shadow-sm">NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...</pre>
           <div className="relative mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-panel shadow-soft hover:-translate-y-0.5">
-              Open login
+              Mở đăng nhập
             </Link>
             <Link href="/register" className="inline-flex h-10 items-center justify-center rounded-md border border-line bg-panel px-4 text-sm font-semibold text-ink shadow-sm hover:border-brand/30 hover:bg-canvas">
-              Create account
+              Tạo tài khoản
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...</pre>
   if (loading || !session) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-5 sm:py-6 lg:px-8">
-        <LoadingState title="Checking your session" message="MyLifeOS is verifying your Supabase login." />
+        <LoadingState title="Đang kiểm tra phiên đăng nhập" message="MyLifeOS đang xác thực đăng nhập Supabase của bạn." />
       </div>
     );
   }
@@ -110,7 +110,7 @@ export function LogoutButton() {
 
   return (
     <button onClick={handleLogout} disabled={isSigningOut || !supabase} className="group flex h-10 w-full items-center justify-between rounded-md border border-line bg-panel px-3 text-sm font-semibold text-ink shadow-sm hover:border-coral/30 hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60">
-      <span>{isSigningOut ? "Signing out" : "Logout"}</span>
+      <span>{isSigningOut ? "Đang đăng xuất" : "Đăng xuất"}</span>
       <span className="grid h-7 w-7 place-items-center rounded-md bg-canvas text-muted transition group-hover:bg-panel group-hover:text-coral">
         <LogOut className="h-4 w-4" />
       </span>

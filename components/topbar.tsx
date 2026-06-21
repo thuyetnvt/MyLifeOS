@@ -19,14 +19,14 @@ export function Topbar() {
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-panel shadow-soft transition group-hover:scale-[1.03]">ML</div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-ink">MyLifeOS</p>
-            <p className="hidden truncate text-xs text-muted min-[360px]:block">Command center</p>
+            <p className="hidden truncate text-xs text-muted min-[360px]:block">Trung tâm cá nhân</p>
           </div>
         </Link>
 
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle compact />
           <button
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
             className="grid h-10 w-10 place-items-center rounded-md border border-line bg-panel text-ink shadow-sm hover:border-brand/30 hover:bg-canvas"

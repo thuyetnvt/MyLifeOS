@@ -8,14 +8,14 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) {
-    return <Shell title="Public profile unavailable" message="Supabase env vars are required to render public profiles." />;
+    return <Shell title="Chưa mở được hồ sơ công khai" message="Cần biến môi trường Supabase để hiển thị hồ sơ công khai." />;
   }
 
   const supabase = createClient<Database>(url, key);
   const { data: profile } = await supabase.from("profiles").select("*").eq("public_slug", username).maybeSingle();
 
   if (!profile) {
-    return <Shell title="Profile not found" message="This public profile does not exist yet." />;
+    return <Shell title="Không tìm thấy hồ sơ" message="Hồ sơ công khai này chưa tồn tại." />;
   }
 
   const { data: projects } = await supabase.from("projects").select("*").eq("user_id", profile.id).eq("public", true).order("created_at", { ascending: false });

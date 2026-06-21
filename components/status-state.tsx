@@ -8,7 +8,7 @@ type StatusStateProps = {
   action?: React.ReactNode;
 };
 
-export function LoadingState({ title = "Loading workspace", message = "Preparing your command center." }: Partial<StatusStateProps>) {
+export function LoadingState({ title = "Đang tải không gian làm việc", message = "Đang chuẩn bị trung tâm cá nhân của bạn." }: Partial<StatusStateProps>) {
   return (
     <div className="relative grid min-h-[320px] place-items-center overflow-hidden rounded-lg border border-line/80 bg-panel p-8 text-center shadow-soft">
       <div className="absolute inset-x-0 top-0 h-px animate-shimmer bg-gradient-to-r from-transparent via-brand/60 to-transparent" />

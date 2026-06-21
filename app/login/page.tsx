@@ -21,7 +21,7 @@ export default function LoginPage() {
     event.preventDefault();
 
     if (!supabase) {
-      setMessage("Supabase keys are missing. Add them to .env.local first.");
+      setMessage("Thiếu Supabase key. Thêm vào .env.local trước đã.");
       return;
     }
 
@@ -70,7 +70,7 @@ export default function LoginPage() {
       return;
     }
 
-    setMessage("Đã gửi lại mail xác nhận. Mở Gmail, bấm link confirm rồi quay lại đăng nhập.");
+    setMessage("Đã gửi lại mail xác nhận. Mở Gmail, bấm link xác nhận rồi quay lại đăng nhập.");
   }
 
   return (
@@ -81,24 +81,24 @@ export default function LoginPage() {
             <BrainCircuit className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold text-ink">Login to MyLifeOS</h1>
-            <p className="text-sm text-muted">Open your personal command center.</p>
+            <h1 className="text-2xl font-semibold text-ink">Đăng nhập MyLifeOS</h1>
+            <p className="text-sm text-muted">Mở trung tâm điều hành cá nhân của bạn.</p>
           </div>
         </div>
 
         {!isSupabaseConfigured ? (
           <div className="mb-5 rounded-md border border-amber/40 bg-amber/10 p-4 text-sm leading-6 text-ink">
-            Supabase is not configured yet. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local`, then restart the dev server.
+            Chưa cấu hình Supabase. Thêm `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_ANON_KEY` vào `.env.local`, rồi khởi động lại dev server.
           </div>
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
             <span className="text-sm font-medium text-ink">Email</span>
-            <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required className="mt-2 h-11 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand" />
+            <input value={email} onChange={(event) => setPassword(event.target.value)} type="email" required className="mt-2 h-11 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand" />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-ink">Password</span>
+            <span className="text-sm font-medium text-ink">Mật khẩu</span>
             <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required minLength={6} className="mt-2 h-11 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand" />
           </label>
           {message ? (
@@ -114,12 +114,12 @@ export default function LoginPage() {
           ) : null}
           <button disabled={loading || !isSupabaseConfigured} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-panel disabled:cursor-not-allowed disabled:opacity-60">
             <LogIn className="h-4 w-4" />
-            {loading ? "Logging in" : "Login"}
+            {loading ? "Đang đăng nhập" : "Đăng nhập"}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-muted">
-          No account yet? <Link href="/register" className="font-semibold text-brand">Create one</Link>
+          Chưa có tài khoản? <Link href="/register" className="font-semibold text-brand">Tạo tài khoản</Link>
         </p>
       </main>
     </div>

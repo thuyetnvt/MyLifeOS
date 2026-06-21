@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { BarChart3, Flame, TrendingUp, WalletCards } from "lucide-react";
@@ -48,18 +48,18 @@ export default function AnalyticsPage() {
     return { productivity, financeHealth, habitRate: Math.min(habitRate, 100), lifeScore };
   }, [tasks, transactions, habits, logs]);
 
-  if (loading) return <div className="mx-auto w-full max-w-6xl px-4 py-5"><LoadingState title="Loading analytics" message="Calculating your Life Score." /></div>;
+  if (loading) return <div className="mx-auto w-full max-w-6xl px-4 py-5"><LoadingState title="Đang tải thống kê" message="Đang tính điểm Life Score." /></div>;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-5 sm:py-6 lg:px-8">
-      <header className="mb-6"><p className="text-sm font-medium text-brand">Personal Analytics</p><h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">Life Score: {stats.lifeScore}</h1><p className="mt-2 text-sm text-muted">A compact view of productivity, finance health, and habit consistency.</p></header>
+      <header className="mb-6"><p className="text-sm font-medium text-brand">Thống kê cá nhân</p><h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">Life Score: {stats.lifeScore}</h1><p className="mt-2 text-sm text-muted">Góc nhìn gọn về năng suất, sức khỏe tài chính và độ đều của thói quen.</p></header>
       <section className="grid gap-4 md:grid-cols-4">
-        <ScoreCard icon={BarChart3} label="Productivity" value={stats.productivity} />
-        <ScoreCard icon={WalletCards} label="Finance Health" value={stats.financeHealth} />
-        <ScoreCard icon={Flame} label="Habit Consistency" value={stats.habitRate} />
+        <ScoreCard icon={BarChart3} label="Năng suất" value={stats.productivity} />
+        <ScoreCard icon={WalletCards} label="Sức khỏe tài chính" value={stats.financeHealth} />
+        <ScoreCard icon={Flame} label="Độ đều thói quen" value={stats.habitRate} />
         <ScoreCard icon={TrendingUp} label="Life Score" value={stats.lifeScore} />
       </section>
-      <section className="mt-6 rounded-lg border border-line bg-panel p-5 shadow-soft"><h2 className="text-lg font-semibold text-ink">Monthly Report</h2><p className="mt-3 text-sm leading-6 text-muted">Completed tasks: {tasks.filter((task) => task.status === "done").length}. Transactions tracked: {transactions.length}. Habit check-ins: {logs.filter((log) => log.completed).length}. Use these numbers to decide what to improve next week.</p></section>
+      <section className="mt-6 rounded-lg border border-line bg-panel p-5 shadow-soft"><h2 className="text-lg font-semibold text-ink">Báo cáo tháng</h2><p className="mt-3 text-sm leading-6 text-muted">Việc đã hoàn thành: {tasks.filter((task) => task.status === "done").length}. Giao dịch đã ghi: {transactions.length}. Lượt check-in thói quen: {logs.filter((log) => log.completed).length}. Dùng các số này để chọn điểm cần cải thiện tuần tới.</p></section>
     </div>
   );
 }
