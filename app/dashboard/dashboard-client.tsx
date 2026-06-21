@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { ArrowRight, BadgeDollarSign, BrainCircuit, CalendarCheck, CheckCircle2, Clock3, FileText, Flame, Plus, WalletCards } from "lucide-react";
+import { ArrowRight, BadgeDollarSign, BrainCircuit, CalendarCheck, CheckCircle2, Clock3, FileText, Flame, Plus, Sparkles, WalletCards } from "lucide-react";
 import { StatCard } from "@/components/stat-card";
 import { EmptyState, LoadingState } from "@/components/status-state";
 import { supabase } from "@/lib/supabase";
@@ -43,6 +43,16 @@ const quickAddLabels: Record<QuickAddType, string> = {
   habit: "Thói quen",
   note: "Ghi chú"
 };
+
+function dateOffset(days: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date;
+}
+
+function dateOnlyOffset(days: number) {
+  return dateOffset(days).toISOString().slice(0, 10);
+}
 
 function isToday(value: string | null) {
   if (!value) return false;
@@ -133,6 +143,8 @@ export function DashboardClient() {
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickAddType, setQuickAddType] = useState<QuickAddType>("task");
   const [quickAddMessage, setQuickAddMessage] = useState("");
+  const [seedMessage, setSeedMessage] = useState("");
+  const [seedLoading, setSeedLoading] = useState(false);
   const [brief, setBrief] = useState("Tạo bản tóm tắt sau lần đồng bộ đầu tiên.");
   const [briefLoading, setBriefLoading] = useState(false);
 
@@ -199,6 +211,94 @@ export function DashboardClient() {
     { label: "Chuỗi thói quen", value: `${summary.bestHabit?.streak ?? 0} ngày`, detail: summary.bestHabit?.habit.name ?? "Chưa có thói quen", icon: Flame, color: "text-amber" },
     { label: "Ghi chú đã xử lý", value: `${summary.processedDocs} mục`, detail: `${data.notes.length} ghi chú, ${data.documents.length} tài liệu`, icon: FileText, color: "text-mint" }
   ];
+
+  async function seedDemoData() {
+    if (!supabase || !userId) return;
+
+    setSeedLoading(true);
+    setSeedMessage("");
+
+    const slug = `mylifeos-${userId.slice(0, 8)}`;
+
+    try {
+      const { error: profileError } = await supabase.from("profiles").upsert({
+        id: userId,
+        headline: "Full-stack student building AI productivity tools",
+        bio: "Mình đang xây MyLifeOS để quản lý công việc, tài chính, thói quen và ghi chú học tập bằng AI.",
+        public_slug: slug
+      });
+      if (profileError) throw profileError;
+
+      const { error: taskError } = await supabase.from("tasks").insert([
+        { user_id: userId, title: "Hoàn thiện CV portfolio", description: "Cập nhật project MyLifeOS vào CV và GitHub.", status: "doing", priority: "high", deadline: dateOffset(0).toISOString(), category: "Portfolio" },
+        { user_id: userId, title: "Học Next.js App Router", description: "Ôn route, server component và API route.", status: "todo", priority: "high", deadline: dateOffset(1).toISOString(), category: "Học tập" },
+        { user_id: userId, title: "Dọn ghi chú môn học", description: "Gom tài liệu PDF và tóm tắt ý chính.", status: "todo", priority: "medium", deadline: dateOffset(3).toISOString(), category: "Học tập" },
+        { user_id: userId, title: "Đăng bài blog đầu tiên", description: "Viết bài giới thiệu MyLifeOS và quy trình làm app.", status: "todo", priority: "medium", deadline: dateOffset(7).toISOString(), category: "Portfolio" },
+        { user_id: userId, title: "Review chi tiêu tuần này", description: "Kiểm tra danh mục ăn uống, học tập, di chuyển.", status: "done", priority: "low", deadline: dateOffset(-1).toISOString(), category: "Tài chính", completed_at: dateOffset(-1).toISOString() }
+      ]);
+      if (taskError) throw taskError;
+
+      const { error: transactionError } = await supabase.from("transactions").insert([
+        { user_id: userId, type: "income", amount: 5000000, category: "Lương", note: "Thu nhập part-time", transaction_date: dateOnlyOffset(-5) },
+        { user_id: userId, type: "expense", amount: 850000, category: "Học tập", note: "Khóa học và tài liệu", transaction_date: dateOnlyOffset(-4) },
+        { user_id: userId, type: "expense", amount: 320000, category: "Ăn uống", note: "Ăn uống trong tuần", transaction_date: dateOnlyOffset(-3) },
+        { user_id: userId, type: "expense", amount: 180000, category: "Di chuyển", note: "Xăng xe và gửi xe", transaction_date: dateOnlyOffset(-2) },
+        { user_id: userId, type: "expense", amount: 450000, category: "Giải trí", note: "Cafe, phim, gặp bạn", transaction_date: dateOnlyOffset(-1) }
+      ]);
+      if (transactionError) throw transactionError;
+
+      const { error: budgetError } = await supabase.from("budgets").upsert([
+        { user_id: userId, category: "Ăn uống", monthly_limit: 1800000 },
+        { user_id: userId, category: "Học tập", monthly_limit: 1200000 },
+        { user_id: userId, category: "Di chuyển", monthly_limit: 700000 },
+        { user_id: userId, category: "Giải trí", monthly_limit: 900000 }
+      ], { onConflict: "user_id,category" });
+      if (budgetError) throw budgetError;
+
+      const { data: habitRows, error: habitError } = await supabase.from("habits").insert([
+        { user_id: userId, name: "Học code", color: "#2563EB", target_frequency: "daily" },
+        { user_id: userId, name: "Gym", color: "#10B981", target_frequency: "daily" },
+        { user_id: userId, name: "Ngủ sớm", color: "#F59E0B", target_frequency: "daily" }
+      ]).select("id, name");
+      if (habitError) throw habitError;
+
+      const habitLogs = (habitRows ?? []).flatMap((habit, habitIndex) =>
+        Array.from({ length: 7 }).flatMap((_, index) => {
+          const shouldSkip = habitIndex === 2 && index % 3 === 0;
+          return shouldSkip ? [] : [{ habit_id: habit.id, user_id: userId, date: dateOnlyOffset(-index), completed: true }];
+        })
+      );
+      if (habitLogs.length) {
+        const { error: logError } = await supabase.from("habit_logs").insert(habitLogs);
+        if (logError) throw logError;
+      }
+
+      const { error: noteError } = await supabase.from("notes").insert([
+        { user_id: userId, title: "Ý tưởng portfolio MyLifeOS", content: "MyLifeOS là dashboard cá nhân gồm công việc, tài chính, thói quen, ghi chú AI và profile public. Điểm khoe CV là có auth, database, RLS, AI API và giao diện responsive.", tags: ["portfolio", "ai", "nextjs"] },
+        { user_id: userId, title: "Kế hoạch học code tuần này", content: "Tập trung Next.js App Router, Supabase RLS, TypeScript type safety và deploy Vercel. Mỗi ngày hoàn thành ít nhất một task nhỏ có thể demo.", tags: ["study", "code"] }
+      ]);
+      if (noteError) throw noteError;
+
+      const { error: documentError } = await supabase.from("documents").insert([
+        { user_id: userId, file_name: "Next.js notes", file_url: "manual", extracted_text: "App Router dùng thư mục app, route segment, server component mặc định, client component khi cần state hoặc event handler. API route đặt trong app/api.", summary: "Ghi chú nhanh về App Router và API route." },
+        { user_id: userId, file_name: "Supabase RLS checklist", file_url: "manual", extracted_text: "Bật Row Level Security cho từng bảng. Policy cần đảm bảo auth.uid() bằng user_id hoặc id. Public profile chỉ select khi public_slug không null.", summary: "Checklist bảo mật Supabase RLS." }
+      ]);
+      if (documentError) throw documentError;
+
+      const { error: projectError } = await supabase.from("projects").insert([
+        { user_id: userId, title: "MyLifeOS", description: "AI personal dashboard quản lý task, tài chính, thói quen, ghi chú và portfolio public.", tech_stack: ["Next.js", "TypeScript", "Tailwind", "Supabase", "OpenAI"], github_url: "https://github.com/thuyetnvt/MyLifeOS", demo_url: "", cover_image: "", public: true },
+        { user_id: userId, title: "AI Notes MVP", description: "Module ghi chú và hỏi đáp tài liệu dùng API tóm tắt.", tech_stack: ["React", "Supabase", "OpenAI"], github_url: "", demo_url: "", cover_image: "", public: true }
+      ]);
+      if (projectError) throw projectError;
+
+      setSeedMessage("Đã tạo dữ liệu mẫu cho tất cả module.");
+      await loadDashboardData();
+    } catch (error) {
+      setSeedMessage(error instanceof Error ? `Tạo dữ liệu mẫu lỗi: ${error.message}` : "Tạo dữ liệu mẫu lỗi.");
+    } finally {
+      setSeedLoading(false);
+    }
+  }
 
   async function handleQuickAdd(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -297,11 +397,19 @@ export function DashboardClient() {
           <h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">Chào buổi tối</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">Dashboard đã kết nối Supabase và sẵn sàng theo dõi hằng ngày.</p>
         </div>
-        <button onClick={() => setQuickAddOpen(true)} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-panel sm:w-auto">
-          <Plus className="h-4 w-4" />
-          Thêm nhanh
-        </button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <button onClick={seedDemoData} disabled={seedLoading} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 text-sm font-semibold text-ink shadow-sm hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+            <Sparkles className="h-4 w-4" />
+            {seedLoading ? "Đang tạo mẫu" : "Tạo dữ liệu mẫu"}
+          </button>
+          <button onClick={() => setQuickAddOpen(true)} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-panel sm:w-auto">
+            <Plus className="h-4 w-4" />
+            Thêm nhanh
+          </button>
+        </div>
       </header>
+
+      {seedMessage ? <p className="mb-4 rounded-md border border-line bg-panel px-4 py-3 text-sm text-muted shadow-sm">{seedMessage}</p> : null}
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
